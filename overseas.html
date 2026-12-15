@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>04 · 海外出口业务 | 李彤邢作品集</title>
+<meta name="description" content="海外出口业务：AI彩话（VVC）与 AI秘书（Assistant）的 Figma UI 设计导出与可交互产品演示 Demo。">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">LTX</span><span>李彤邢<small>PRODUCT INTERNSHIP · iFLYTEK</small></span></a>
+    <button class="menu-btn" aria-label="展开菜单"><span></span><span></span><span></span></button>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a href="ai-shortnote.html">01 AI速记</a>
+      <a href="ai-assistant.html">02 通话助理</a>
+      <a href="prompt.html">03 Prompt</a>
+      <a href="overseas.html" class="active">04 海外业务</a>
+      <a href="anti-fraud.html">05 AI反诈</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding-bottom:38px">
+    <div class="wrap hero-inner">
+      <span class="eyebrow amber">MODULE 04 / OVERSEAS BUSINESS</span>
+      <h1>海外出口业务：<br>从设计稿到"能点得动"的产品演示</h1>
+      <p class="hero-sub">面向海外运营商客户，把 Figma 中的两条产品线拆成可讲清楚的界面流程，并各自制作可交互的手机端 Demo。目标是让客户在演示现场直接理解"用户怎么进来、怎么用到核心能力"。</p>
+      <div class="hero-tags">
+        <span class="tag amber"><i></i>2 条产品线</span>
+        <span class="tag"><i></i>Figma UI 流程导出</span>
+        <span class="tag purple"><i></i>可交互 Demo ×2</span>
+        <span class="tag green"><i></i>点击图片可放大</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab-group="oversea" data-tab="vvc">01 AI彩话 · VVC</button>
+      <button class="tab-btn" data-tab-group="oversea" data-tab="assistant">02 AI秘书 · Assistant</button>
+    </div>
+
+    <!-- ============ AI彩话 ============ -->
+    <div class="tab-panel active" data-tab-group="oversea" data-tab="vvc">
+      <section class="section-tight">
+        <div class="grid g2">
+          <div class="card tint-purple reveal">
+            <span class="eyebrow purple">PRODUCT SENSE</span>
+            <h3 class="mt16">AI彩话（VVC）解决什么问题</h3>
+            <p class="small mt8">Visualized Voice Calling：把传统语音通话升级为可叠加视觉内容的通话体验。设计稿重点回答两条入口路径：</p>
+            <ul class="bullets small">
+              <li><b>Embedded in myXL：</b>已登录、已订阅用户在自有 App 内直接进入彩话流程</li>
+              <li><b>Access VVC from other webpage：</b>从外部网页跳转，带登录与订阅校验的完整链路</li>
+              <li>版本演进：Version 1 → Version 2 → Final Version，收敛入口与订阅状态提示</li>
+            </ul>
+          </div>
+          <div class="card reveal">
+            <h3>我在其中的工作</h3>
+            <ul class="bullets small">
+              <li>从总 Figma PDF 中按模块定位并导出 AI彩话界面，剔除无关模块</li>
+              <li>按"入口 → 浏览 → 发起 → 订阅校验"重排流程，便于客户演示时按顺序讲解</li>
+              <li>制作交互式 Demo：可点击的手机原型，覆盖来电、接听、内容浏览、订阅弹窗等状态</li>
+            </ul>
+            <div class="callout mt16">设计评审关注的是"路径是否完整"，而不是单张图是否好看：未订阅用户看到什么？跨网进入时登录状态如何承接？这些都要在流程里回答。</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="section-head reveal">
+          <span class="eyebrow">01.1 FIGMA UI</span>
+          <h2>界面流程导出</h2>
+          <p>以下图片均从 VVC.pdf 中按 AI彩话模块导出；点击任意图片查看大图。</p>
+        </div>
+        <div class="gallery reveal">
+          <figure><img src="assets/figma/vvc-overview.png" alt="AI彩话 Figma 总览：Version 1、Version 2 与 Final Version"><figcaption>版本总览 · Version 1 / Version 2 / Final Version</figcaption></figure>
+          <figure><img src="assets/figma/vvc-final.png" alt="AI彩话 Final Version 界面流程"><figcaption>Final Version · 双入口路径与订阅状态</figcaption></figure>
+          <figure><img src="assets/figma/vvc-flow-1.png" alt="AI彩话 外部网页入口流程"><figcaption>入口流程 · 从外部网页访问 VVC</figcaption></figure>
+          <figure><img src="assets/figma/vvc-flow-2.png" alt="AI彩话 内容浏览与订阅确认"><figcaption>核心流程 · 内容浏览与订阅确认</figcaption></figure>
+          <figure><img src="assets/figma/vvc-flow-3.png" alt="AI彩话 订阅与结果反馈"><figcaption>订阅闭环 · 校验与结果反馈</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="section-head reveal">
+          <span class="eyebrow green">01.2 INTERACTIVE DEMO</span>
+          <h2>产品交互演示 Demo</h2>
+          <p>可直接在下方操作：点击手机界面中的按钮与卡片，体验从首页到通话、订阅的完整状态切换。</p>
+        </div>
+        <div class="demo-shell reveal">
+          <div class="demo-bar">
+            <div class="row" style="gap:10px"><span class="dots"><i></i><i></i><i></i></span><span>MY XL · Visualized Voice Calling — Interactive Demo</span></div>
+            <a href="assets/demos/vvc-demo.html" target="_blank" rel="noopener">在新窗口打开 ↗</a>
+          </div>
+          <iframe src="assets/demos/vvc-demo.html" title="AI彩话交互演示" loading="lazy"></iframe>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ AI秘书 ============ -->
+    <div class="tab-panel" data-tab-group="oversea" data-tab="assistant">
+      <section class="section-tight">
+        <div class="grid g2">
+          <div class="card tint-purple reveal">
+            <span class="eyebrow purple">PRODUCT SENSE</span>
+            <h3 class="mt16">AI秘书（Assistant）解决什么问题</h3>
+            <p class="small mt8">把通话中的 AI 辅助做成用户可配置的服务：定制虚拟形象、字幕与摘要策略、联系人与群组、多语言与服务设置。</p>
+            <ul class="bullets small">
+              <li><b>Embedded in myXL：</b>从 myXL 内嵌入口进入 Assistant</li>
+              <li><b>Access from other webpage：</b>从外部网页带登录/订阅状态进入</li>
+              <li>设置层与通话层联动：用户改了字幕/摘要设置，通话中的呈现随之变化</li>
+            </ul>
+          </div>
+          <div class="card reveal">
+            <h3>我在其中的工作</h3>
+            <ul class="bullets small">
+              <li>从总 Figma PDF 中只抽取 AI秘书相关界面，保持版本线一致</li>
+              <li>按"入口 → 定制服务 → 通话中辅助 → 设置与隐私"重排信息层级</li>
+              <li>制作交互式 Demo，支持中英文切换，便于海外客户现场演示</li>
+            </ul>
+            <div class="callout mt16">海外产品的界面交付不只是翻译：入口是否依赖登录与订阅、设置项是否影响通话中的渲染，才是演示时客户真正追问的问题。</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="section-head reveal">
+          <span class="eyebrow">02.1 FIGMA UI</span>
+          <h2>界面流程导出</h2>
+          <p>以下图片均从 New Calling.pdf 中的 AI秘书模块导出。</p>
+        </div>
+        <div class="gallery reveal">
+          <figure><img src="assets/figma/assistant-final-overview.png" alt="AI秘书 Final Version 总览"><figcaption>Final Version 总览 · 内嵌入口与外部网页入口</figcaption></figure>
+          <figure><img src="assets/figma/assistant-flow-1.png" alt="AI秘书 定制服务与通话辅助流程"><figcaption>定制服务 · 虚拟形象与通话中辅助</figcaption></figure>
+          <figure><img src="assets/figma/assistant-flow-2.png" alt="AI秘书 字幕与摘要设置"><figcaption>设置层 · 字幕 / 摘要 / 语言选项</figcaption></figure>
+          <figure><img src="assets/figma/assistant-flow-3.png" alt="AI秘书 联系人与群组"><figcaption>联系人 · 群组与号码添加流程</figcaption></figure>
+          <figure><img src="assets/figma/assistant-flow-4.png" alt="AI秘书 服务设置与隐私"><figcaption>服务设置 · 隐私与账号相关流程</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="section-head reveal">
+          <span class="eyebrow green">02.2 INTERACTIVE DEMO</span>
+          <h2>产品交互演示 Demo</h2>
+          <p>支持中英文界面切换，可在下方直接体验首页、套餐、设置与通话辅助等状态。</p>
+        </div>
+        <div class="demo-shell reveal">
+          <div class="demo-bar">
+            <div class="row" style="gap:10px"><span class="dots"><i></i><i></i><i></i></span><span>myXL · AI Assistant — Interactive Demo</span></div>
+            <a href="assets/demos/assistant-demo.html" target="_blank" rel="noopener">在新窗口打开 ↗</a>
+          </div>
+          <iframe src="assets/demos/assistant-demo.html" title="AI秘书交互演示" loading="lazy"></iframe>
+        </div>
+      </section>
+    </div>
+
+    <div class="page-nav">
+      <a href="prompt.html"><div><span> PREV</span>← 03 Prompt 调试</div></a>
+      <a class="next" href="anti-fraud.html"><div><span> NEXT MODULE</span>05 · AI反诈视频 →</div></a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer"><div class="footer-inner"><span><b>李彤邢</b> · 科大讯飞实习作品集 · 2026</span><span>以产品证据说话 · 用标准驱动迭代</span></div></footer>
+<div id="lightbox"><img src="" alt=""></div>
+<button id="toTop" aria-label="回到顶部">↑</button>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

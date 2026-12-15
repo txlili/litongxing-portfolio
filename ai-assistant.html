@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>02 · AI通话助理产品（从0到1） | 李彤邢作品集</title>
+<meta name="description" content="AI通话助理从0到1：产品定位与功能规格、需求排期与资源约束、律师与汽车销售场景用户调研报告。">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">LTX</span><span>李彤邢<small>PRODUCT INTERNSHIP · iFLYTEK</small></span></a>
+    <button class="menu-btn" aria-label="展开菜单"><span></span><span></span><span></span></button>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a href="ai-shortnote.html">01 AI速记</a>
+      <a href="ai-assistant.html" class="active">02 通话助理</a>
+      <a href="prompt.html">03 Prompt</a>
+      <a href="overseas.html">04 海外业务</a>
+      <a href="anti-fraud.html">05 AI反诈</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding-bottom:38px">
+    <div class="wrap hero-inner">
+      <span class="eyebrow purple">MODULE 02 / AI CALL ASSISTANT</span>
+      <h1>AI通话助理：<br>参与一个产品从 0 到 1 的定义过程</h1>
+      <p class="hero-sub">它的本质不是"人和 AI 聊天"，而是"人人通话中的第三方助手"。我参与了产品定位澄清、功能规格与巡检模板梳理、迭代排期，并主导设计律师与汽车销售两类专业场景的调研，把用户真话转成产品决策。</p>
+      <div class="hero-tags">
+        <span class="tag purple"><i></i>第三方 AI 助手定位</span>
+        <span class="tag"><i></i>8 项核心功能</span>
+        <span class="tag green"><i></i>2 类专业场景调研</span>
+        <span class="tag amber"><i></i>H2 需求排期</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab-group="asst" data-tab="prd">01 需求文档撰写与排期</button>
+      <button class="tab-btn" data-tab-group="asst" data-tab="research">02 用户调研报告</button>
+    </div>
+
+    <!-- ============ 需求与排期 ============ -->
+    <div class="tab-panel active" data-tab-group="asst" data-tab="prd">
+      <section class="section-tight">
+        <div class="card tint-purple reveal">
+          <span class="eyebrow purple">PRODUCT DEFINITION</span>
+          <h2 class="mt16">先想清楚"我们到底在做什么"</h2>
+          <p class="mt8">面向校园、银发、职场等普适客群，在通话中提供实时字幕、智能问答、话题/信息推荐、对端共享、表情互动、速记、翻译/同传/反诈/多方会议的统一入口。</p>
+          <div class="callout mt16"><b>关键判断：</b>产品价值不在于直接拉动通话时长（MOU 下降是大趋势），而在于占据"AI + 通话"的统一入口。入口一旦建立，问答、推荐、字幕、翻译、反诈、速记、支付、行业知识库都能持续接入——这是战略价值，而不是功能价值。</div>
+          <div class="flow mt16">
+            <span>主叫唤醒 AI</span><em>→</em><span>识别意图 / 上下文</span><em>→</em><span>渲染卡片上屏</span><em>→</em><span>对端共享（需确认）</span><em>→</em><span>通话后记录沉淀</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="section-head reveal">
+          <span class="eyebrow">01.1 FUNCTION SPEC</span>
+          <h2>功能规格：把"能做什么"写成"在什么条件下做什么"</h2>
+          <p>功能说明文档不仅描述能力，也明确前置条件、降级策略与合规边界——这是通话场景产品与普通 App 最大的不同。</p>
+        </div>
+        <div class="grid g2">
+          <div class="card reveal">
+            <h3>八项核心能力</h3>
+            <div class="grid g2 mt16" style="gap:10px">
+              <div><span class="badge blue">01</span><p class="small mt8"><b>AI 问答</b><br><span class="muted">按键 01 或说"灵犀灵犀"唤醒，支持 5G 消息下发问答记录</span></p></div>
+              <div><span class="badge purple">02</span><p class="small mt8"><b>智能推荐</b><br><span class="muted">按通话上下文推送卡片，不打断通话；与问答/速记互斥</span></p></div>
+              <div><span class="badge green">03</span><p class="small mt8"><b>AI 速记</b><br><span class="muted">按键 03 或"帮我记一下"，生成转写、摘要与待办</span></p></div>
+              <div><span class="badge amber">04</span><p class="small mt8"><b>实时字幕</b><br><span class="muted">双方语音实时上屏，可在"我的—通话功能"开关</span></p></div>
+              <div><span class="badge red">05</span><p class="small mt8"><b>AI 形象</b><br><span class="muted">待机/聆听/思考/检索/回答/播报/异常多状态切换</span></p></div>
+              <div><span class="badge blue">06</span><p class="small mt8"><b>节日主题</b><br><span class="muted">自动切换背景与动效，不改变核心功能布局</span></p></div>
+              <div><span class="badge purple">07</span><p class="small mt8"><b>表情雨</b><br><span class="muted">识别"生日快乐""加油"等情感关键词触发动效</span></p></div>
+              <div><span class="badge green">08</span><p class="small mt8"><b>套餐领取</b><br><span class="muted">仅中国移动号码、仅安卓主叫接通后可用</span></p></div>
+            </div>
+          </div>
+          <div class="card reveal">
+            <h3>巡检模板：把验收变成可复用流程</h3>
+            <p class="small muted mt8">为主叫/被叫双方、不同机型与时间建立统一走查表，7 项功能逐项记录 ✅ / ❎：</p>
+            <ul class="bullets small">
+              <li>对端展示：主叫按 02、被叫按 22，确认正常拉起</li>
+              <li>字幕：主叫说"窗前明月光"确认上屏</li>
+              <li>问答："灵犀灵犀 + 合肥今天天气怎么样"确认搜索结果</li>
+              <li>内容推荐：3 分钟时间点确认推荐卡片</li>
+              <li>按键中心：按 07 确认</li>
+              <li>表情雨："生日快乐"确认动效</li>
+              <li>AI 速记："我记一下"进入全屏、"我记好了"退出并打印字幕</li>
+            </ul>
+            <div class="callout purple mt16"><b>约束意识：</b>iOS 无法展示可视化界面、后台共享受终端能力限制、渲染屏不可点击只能语音/按键交互、被叫需按 22 才能看到屏幕。这些不是"体验瑕疵"，而是需求排期的前置条件。</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="section-head reveal">
+          <span class="eyebrow amber">01.2 ROADMAP</span>
+          <h2>需求排期：从单点功能到"通话中的智能服务入口"</h2>
+          <p>H1 主线是"体验可感知"；H2 起从单点 AI 功能升级为智能服务入口，同时处理算力、合规与运营的基础设施问题。</p>
+        </div>
+        <div class="grid g2">
+          <div class="card reveal">
+            <h3>已形成的能力底座</h3>
+            <ul class="bullets small">
+              <li>通话字幕、虚拟形象/视频渲染、RTP 上屏</li>
+              <li>语音/按键唤醒问答、对端展示、表情互动</li>
+              <li>按键唤醒、共享助理、SparkOS 信息检索智能体</li>
+              <li>AI 速记融合、智能推荐、套餐/权益控制、H5 个人中心</li>
+            </ul>
+            <div class="divider"></div>
+            <h3>技术路径认知</h3>
+            <p class="small">素材编排 → H5 / 视频合成 → 编码 → RTP → 通话屏上屏。核心壁垒不是"生成画面"，而是把 AI 结果稳定、低延迟、可控、可规模化地送进运营商通话信道；通过静态预渲染、动态叠加与分级渲染控制算力成本。</p>
+          </div>
+          <div class="card reveal">
+            <h3>技术之外，我理解的"产品壁垒"</h3>
+            <ul class="bullets small">
+              <li><b>生态协同：</b>多 Agent 问答、支付宝/生活服务、5G 新通话应用生态</li>
+              <li><b>商业闭环：</b>全国版/广东版/会员包档位策略，功能差异与价格差异要分开设计</li>
+              <li><b>内容安全：</b>问答与推荐文本接入判官审核，通话结束后异步机器审核，不阻断实时通话</li>
+              <li><b>反馈闭环：</b>新增意见反馈入口，关联用户/通话/功能/版本，进入受理—分析—处理—关闭流程</li>
+              <li><b>规模成本：</b>目标 100 万用户下主机从 50 台降至 30 台，资源占用降低 40%</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card mt16 reveal">
+          <h3>H2 重点需求与排期</h3>
+          <div class="timeline mt24">
+            <div class="tl-item amber"><div class="when">2026.08</div><h4>支付宝蚂蚁阿福接入 · 国密</h4><p>健康问答能力接入；国密相关能力配套。明确外部智能体的接入边界与依赖关系。</p></div>
+            <div class="tl-item"><div class="when">2026.11</div><h4>中控屏融合版 + 新通信会员接入</h4><p>独立版本、独立 UI、进入与返回中控屏的过渡视频动效；明确全国版/广东版/会员包的功能与价格差异，准备规模化推广评审材料与合规材料。</p></div>
+            <div class="tl-item purple"><div class="when">并行推进</div><h4>AI 问答 5G 消息 / 短信下发</h4><p>通话结束自动发送卡片或短信链接，引导用户在个人中心查看问答记录；作为辅助通知方式，不承诺每次送达。</p></div>
+            <div class="tl-item green"><div class="when">持续迭代</div><h4>智能推荐 / 对端展示优化 · 新手指引 · 意见反馈</h4><p>统一"实时辅助"与"智能推荐"口径、灵活化唤醒时间点；补充用户对共享助理等概念的认知引导；判官送审完成后上线反馈入口。</p></div>
+            <div class="tl-item amber"><div class="when">探索项</div><h4>AI 前情摘要 · 智能翻译 · 反诈能力 · 位置信息</h4><p>通话时显示与该用户前几通通话摘要；对接中控屏翻译能力；反诈能力对接；基于 SIM 卡的实时位置渲染（涉及隐私，需评估可行性）。</p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ 用户调研 ============ -->
+    <div class="tab-panel" data-tab-group="asst" data-tab="research">
+      <section class="section-tight">
+        <div class="card tint-green reveal">
+          <span class="eyebrow green">RESEARCH PRINCIPLE</span>
+          <h2 class="mt16">调研不是"问用户要什么功能"</h2>
+          <p class="mt8">两场调研共用同一套方法：先复盘真实通话 → 在关键节点追问 → 用匿名信息做原型走查 → 用取舍题收口 → 把回答转成产品决策记录。</p>
+          <div class="flow mt16">
+            <span>真实电话复盘</span><em>→</em><span>卡住的时刻</span><em>→</em><span>用户原话 / 动作</span><em>→</em><span>原型逐条判断</span><em>→</em><span>取舍题验证优先级</span>
+          </div>
+          <div class="callout green mt16"><b>记录口径：</b>通话类型 → 卡住的时刻 → 用户原话或实际动作 → 造成的影响 → 现有办法 → 原型反馈 → 使用前提。特别区分"他实际遇到过"与"看完原型后觉得可能有用"。</div>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="section-head reveal">
+          <span class="eyebrow purple">02.1 LAWYERS</span>
+          <h2>律师场景：准确率是门槛，专业辅助才是差异化</h2>
+          <p>2026 年 11 月 3 日 · 广州 · 2 位律师线下面对面深访。定性探索，目的在于发现需求与形成产品假设，不代表群体比例。</p>
+        </div>
+        <div class="grid g2">
+          <div class="card reveal">
+            <h3>两类典型用户，不宜用一套固定功能</h3>
+            <ul class="bullets small">
+              <li><b>诉讼律师：</b>高频咨询与案件沟通，关注实时信息处理；需要准确记录陈述、识别金额/时间/人物/地点、提醒待确认事实、形成结构化案件记录</li>
+              <li><b>金融投资律师：</b>资料核对与专业咨询，关注专业资料查询；需要快速定位文件、检索法规与参考资料、减少多系统切换</li>
+              <li><b>共性：</b>信息准确性高于功能丰富度、AI 必须足够及时、知识来源可追溯、辅助由律师控制、话后整理价值明确</li>
+            </ul>
+          </div>
+          <div class="card reveal">
+            <h3>五个真实痛点 → 产品机会</h3>
+            <div class="table-wrap" style="margin-top:12px">
+              <table style="min-width:420px">
+                <thead><tr><th>场景</th><th>痛点</th><th>产品机会</th></tr></thead>
+                <tbody>
+                  <tr><td>通话前</td><td>客户历史信息分散</td><td>轻量历史摘要卡片，不急建 CRM</td></tr>
+                  <tr><td>通话中</td><td>数字/人名/联系方式易漏，字幕无重点</td><td>关键实体识别 + 高亮 + 待确认标记</td></tr>
+                  <tr><td>通话中</td><td>专业资料查询要切换多个系统</td><td>从字幕关键词触发法规/案例检索，标注来源</td></tr>
+                  <tr><td>通话中</td><td>语音唤醒影响专业形象</td><td>静默辅助、按钮调用、不主动打断</td></tr>
+                  <tr><td>通话后</td><td>普通摘要无法直接用于工作</td><td>简洁版咨询记录 + 专业版案件分析报告</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card tint-amber mt16 reveal">
+          <h3>产品边界：比功能清单更重要的"不做什么"</h3>
+          <ul class="bullets small">
+            <li>不把 AI 推测呈现为已确认事实；报告明确区分"客户陈述事实 / 律师确认事实 / AI 推断 / 外部检索依据"</li>
+            <li>检索不到可靠依据时明确提示"未检索到可核验依据"，不编造法条或案例</li>
+            <li>北大法宝、威科先行等专业数据库涉及授权与接口条件，不能默认视为可直接调用</li>
+            <li>复杂分析放到通话后完成，实时阶段只做轻量的信息提取与提示</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="section-head reveal">
+          <span class="eyebrow amber">02.2 AUTO SALES</span>
+          <h2>汽车销售场景：先判断"是不是通话能力的问题"</h2>
+          <p>调研目标聚焦三类需求：识别客户与接续跟进、沉淀需求减少录入、现场解答与销售辅助；同时检查门店流程是否构成限制。</p>
+        </div>
+        <div class="grid g2">
+          <div class="card reveal">
+            <h3>三个必须先问清楚的问题</h3>
+            <ul class="bullets small">
+              <li>"这次客户没有继续推进，您能确认的原因是什么？哪些只是您的判断？"——避免把成交问题全部归到通话能力</li>
+              <li>"如果自动生成了记录，但还要手动复制进现有系统，您还会用吗？"——判断独立工具能否成立</li>
+              <li>"通话中出现建议，您真的有时间看吗？请结合刚才那通电话说说。"——判断实时辅助的实际可用性</li>
+            </ul>
+          </div>
+          <div class="card reveal">
+            <h3>六项功能，统一四句追问</h3>
+            <ul class="bullets small">
+              <li>最近哪一次真实通话能用上？</li>
+              <li>它具体替代了您现在的哪一步？</li>
+              <li>如果没有它，会造成什么影响？</li>
+              <li>什么情况下，即使免费也不会用？</li>
+            </ul>
+            <p class="small muted mt16">"对端共享"拆成"通话中共享"与"通话后发送整理结果"两个独立设想分别测试，避免概念过宽导致结论失真。</p>
+          </div>
+        </div>
+        <div class="card soft mt16 reveal">
+          <h3>从调研到立项的判断标准</h3>
+          <p class="small mt8">优先级最高的需求应同时具备五项特征：<b>近期真实发生、反复出现、代价明确、现有办法不够好、用户愿意改变操作</b>。"听起来有用"只记录为兴趣，不能作为产品立项依据。首轮建议律师与汽车销售各访谈 6–8 人用于发现与收敛问题，样本量不足以推算行业比例。</p>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="card soft reveal">
+          <h3>本模块交付物</h3>
+          <div class="deliverables">
+            <span>AI助理产品介绍</span><span>功能说明</span><span>对产品的理解和未来规划</span>
+            <span>律师专业场景调研（访谈提纲）</span><span>汽车销售场景调研（访谈提纲）</span>
+            <span>AI专业版通话助理——律师场景用户调研与产品需求分析报告</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="page-nav">
+      <a href="ai-shortnote.html"><div><span> PREV</span>← 01 AI速记</div></a>
+      <a class="next" href="prompt.html"><div><span> NEXT MODULE</span>03 · 讯飞晓话 Prompt →</div></a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer"><div class="footer-inner"><span><b>李彤邢</b> · 科大讯飞实习作品集 · 2026</span><span>以产品证据说话 · 用标准驱动迭代</span></div></footer>
+<div id="lightbox"><img src="" alt=""></div>
+<button id="toTop" aria-label="回到顶部">↑</button>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

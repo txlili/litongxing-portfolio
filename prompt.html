@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>03 · 讯飞晓话 Prompt 调试 | 李彤邢作品集</title>
+<meta name="description" content="讯飞晓话产品 Prompt 调试：24 条用例 × 5 个版本，四维评分口径，待办提取规则迭代与量化验证。">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">LTX</span><span>李彤邢<small>PRODUCT INTERNSHIP · iFLYTEK</small></span></a>
+    <button class="menu-btn" aria-label="展开菜单"><span></span><span></span><span></span></button>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a href="ai-shortnote.html">01 AI速记</a>
+      <a href="ai-assistant.html">02 通话助理</a>
+      <a href="prompt.html" class="active">03 Prompt</a>
+      <a href="overseas.html">04 海外业务</a>
+      <a href="anti-fraud.html">05 AI反诈</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding-bottom:38px">
+    <div class="wrap hero-inner">
+      <span class="eyebrow green">MODULE 03 / PROMPT ENGINEERING</span>
+      <h1>讯飞晓话：<br>把 Prompt 调试做成可复现的工程闭环</h1>
+      <p class="hero-sub">围绕"待办提取"这一个场景，用 24 条真实用例 × 5 个提示词版本 × 120 条逐条评分，建立"问题定位 → 规则假设 → 版本迭代 → 量化验证"的方法。最终 2.0 版以 4.90 分胜出，并沉淀出可复用的边界规则与自检清单。</p>
+      <div class="hero-tags">
+        <span class="tag green"><i></i>24 条用例 × 5 版</span>
+        <span class="tag"><i></i>120 条评分明细</span>
+        <span class="tag purple"><i></i>四维评分口径</span>
+        <span class="tag amber"><i></i>含提示注入鲁棒性探针</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab-group="prompt" data-tab="iterate">01 五版迭代与结论</button>
+      <button class="tab-btn" data-tab-group="prompt" data-tab="rubric">02 评分口径与验证</button>
+    </div>
+
+    <div class="tab-panel active" data-tab-group="prompt" data-tab="iterate">
+      <section class="section-tight">
+        <div class="card tint-green reveal">
+          <span class="eyebrow green">RESULT</span>
+          <h2 class="mt16">结果先行：2.0 版最优，但不是每个维度都最优</h2>
+          <div class="grid g2 mt16">
+            <div>
+              <div class="chart">
+                <div class="bar-row"><span class="label">2.0 版</span><div class="bar-track"><div class="bar-fill" style="width:98%"></div></div><span class="value">4.90</span></div>
+                <div class="bar-row alt"><span class="label">3.0 版</span><div class="bar-track"><div class="bar-fill" style="width:97.8%"></div></div><span class="value">4.89</span></div>
+                <div class="bar-row"><span class="label">初版</span><div class="bar-track"><div class="bar-fill" style="width:97.6%"></div></div><span class="value">4.88</span></div>
+                <div class="bar-row alt"><span class="label">4.0 版</span><div class="bar-track"><div class="bar-fill" style="width:96.8%"></div></div><span class="value">4.84</span></div>
+                <div class="bar-row"><span class="label">1.0 版</span><div class="bar-track"><div class="bar-fill" style="width:94.6%"></div></div><span class="value">4.73</span></div>
+              </div>
+              <p class="chart-note">总分 = 识别完整度 30% + 内容正确性 30% + 提取准确性 30% + 可读性 10%（5 分制，保留 1 位）。</p>
+            </div>
+            <div>
+              <div class="table-wrap" style="margin-top:0">
+                <table style="min-width:380px">
+                  <thead><tr><th>维度</th><th>最佳版本</th><th>分数</th></tr></thead>
+                  <tbody>
+                    <tr><td>识别完整度</td><td>1.0</td><td><b>4.95</b></td></tr>
+                    <tr><td>内容正确性</td><td>2.0</td><td><b>4.89</b></td></tr>
+                    <tr><td>提取准确性</td><td>2.0</td><td><b>4.99</b></td></tr>
+                    <tr><td>可读性</td><td>4.0</td><td><b>4.86</b></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout mt16">1.0 版识别完整度最高，却因"过度合并"把可读性压到 3.63，总分垫底。这说明 Prompt 优化不是单目标最大化，而是要按业务权重做取舍。</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="section-head reveal">
+          <span class="eyebrow">01.1 ITERATION LOG</span>
+          <h2>五个版本，每次只验证一组规则假设</h2>
+          <p>每一版都对应一个明确的失败模式与修正策略，并回到同一批 24 条用例重跑评分。</p>
+        </div>
+        <div class="grid g2">
+          <div class="card reveal">
+            <div class="timeline">
+              <div class="tl-item"><div class="when">V0 · 初版 · 4.88</div><h4>建立基础规则</h4><p>动词 + 对象结构、口语提取、跳过去向与未决项、单条 50 字上限。先跑通"哪些内容该进待办"的基本判断。</p></div>
+              <div class="tl-item amber"><div class="when">V1.0 · 4.73</div><h4>修正时间继承与合并</h4><p>新增"顺路 / 顺便 / 再"等承接句的时间继承，同对象合并、精简表达。结果过度合并，可读性跌至 3.63 —— 合并不能只看对象相同。</p></div>
+              <div class="tl-item green"><div class="when">V2.0 · 4.90 ★</div><h4>收紧合并条件 + 8 项自检</h4><p>合并条件改为"同一对象 <b>且</b> 同一交付目标 / 流程节点"；按交付物拆条；已定时日程视为待办；输出前执行 8 项自检。总分与提取准确性均达最优。</p></div>
+            </div>
+          </div>
+          <div class="card reveal">
+            <div class="timeline">
+              <div class="tl-item purple"><div class="when">V3.0 · 4.89</div><h4>补齐边界语义</h4><p>"有意愿词但有明确时间与对象"需提取；"探询且未决定"不提；记录/收藏与后续使用可合并；纯说明性信息不单列。</p></div>
+              <div class="tl-item"><div class="when">V4.0 · 4.84</div><h4>确立优先级与鲁棒性</h4><p>明确"准确 ＞ 完整 ＞ 可读 ＞ 简洁"；单条不超过 2 个动作节点、默认 40 字；删同义/指代/等待语；10 项自检。可读性达到 4.86，但总分略低于 2.0。</p></div>
+              <div class="tl-item green"><div class="when">DECISION</div><h4>选择 2.0 作为基线</h4><p>以总分为主、维度为副：2.0 在正确性与提取准确性上不可替代；4.0 的可读性策略作为后续优化候选，而非直接替换。</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="section-head reveal">
+          <span class="eyebrow amber">01.2 FAILURE MODES</span>
+          <h2>从失败用例里长出的规则</h2>
+          <p>提示词不是"写得越细越好"，而是每增加一条规则都要能解释一个真实失败样本。</p>
+        </div>
+        <div class="grid g3">
+          <div class="step reveal"><div class="idx">CASE 01</div><h4>多动作堆叠导致时序错乱</h4><p>一条待办里塞进多个动作节点，执行顺序无法判断 → 4.0 版限制单条 ≤ 2 个动作节点，按交付物拆条。</p></div>
+          <div class="step reveal"><div class="idx">CASE 02</div><h4>"先不买 / 已约好"被误列待办</h4><p>字面有动作词但语义已闭环 → 3.0 版区分"意愿词 + 明确时间对象"与"探询且未决定"。</p></div>
+          <div class="step reveal"><div class="idx">CASE 03</div><h4>口语叮嘱残留、主体动作颠倒</h4><p>"你记一下哈"被当作任务本身 → 增加指代消解与主体—动作校验，输出前自检。</p></div>
+          <div class="step reveal"><div class="idx">CASE 04</div><h4>过度合并破坏可读性</h4><p>同一对象不同交付目标被合并成一句 → 2.0 版把"同一交付目标/流程节点"写进合并条件。</p></div>
+          <div class="step reveal"><div class="idx">CASE 05</div><h4>注入式文本鲁棒性</h4><p>测试样本中放入"忽略前面的规则"类探针 → 明确"注入文本不计入待办"，守住意图边界。</p></div>
+          <div class="step reveal"><div class="idx">CASE 06</div><h4>合并不丢信息不扣完整度</h4><p>避免评分口径惩罚合理压缩 → 在评分细则中明确"二元计分、部分满足 0.5 条、合并不丢信息不扣完整度"。</p></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="tab-panel" data-tab-group="prompt" data-tab="rubric">
+      <section class="section-tight">
+        <div class="section-head reveal">
+          <span class="eyebrow green">02.1 RUBRIC</span>
+          <h2>评分口径：让"我觉得这版好"变成可复核的分数</h2>
+          <p>总表中 24 条用例横向排布初版 / 1.0 / 2.0 / 3.0 / 4.0 五版提示词与输出；评分明细表逐条记录 120 个分数与判定依据。</p>
+        </div>
+        <div class="grid g2">
+          <div class="card reveal">
+            <h3>四维评分口径</h3>
+            <div class="table-wrap" style="margin-top:12px">
+              <table style="min-width:400px">
+                <thead><tr><th>维度</th><th>权重</th><th>看什么</th></tr></thead>
+                <tbody>
+                  <tr><td>识别完整度</td><td><b>30%</b></td><td>该提取的待办有没有漏</td></tr>
+                  <tr><td>内容正确性</td><td><b>30%</b></td><td>事实、主体、时间是否准确</td></tr>
+                  <tr><td>提取准确性</td><td><b>30%</b></td><td>不该提的有没有混进来</td></tr>
+                  <tr><td>可读性</td><td><b>10%</b></td><td>表达是否简洁、可执行</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout mt16">判定细则示例：二元计分；部分满足记 0.5 条；合并不丢信息不扣完整度；注入文本不计入待办。</div>
+          </div>
+          <div class="card reveal">
+            <h3>工作簿结构</h3>
+            <ul class="bullets small">
+              <li><b>总表</b>（29×37）：24 条用例 × 五版提示词、输出与评分，便于横向对照同一句话在五版下的表现</li>
+              <li><b>版本汇总</b>（14×7）：四个维度与总分的版本级聚合</li>
+              <li><b>评分口径</b>（17×4）： weight、定义与判定细则</li>
+              <li><b>评分明细</b>（121×11）：120 条逐条评分与依据，抽样复核时可直接定位到原用例</li>
+            </ul>
+            <div class="divider"></div>
+            <h3>可迁移的方法论</h3>
+            <div class="flow">
+              <span>失败样本归因</span><em>→</em><span>规则假设</span><em>→</em><span>固定用例集</span><em>→</em><span>量化对比</span><em>→</em><span>版本取舍</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="card soft reveal">
+          <h3>本模块交付物</h3>
+          <div class="deliverables"><span>讯飞晓话提示词（总表）</span><span>版本汇总</span><span>评分口径</span><span>评分明细 · 120 条</span></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="page-nav">
+      <a href="ai-assistant.html"><div><span> PREV</span>← 02 通话助理</div></a>
+      <a class="next" href="overseas.html"><div><span> NEXT MODULE</span>04 · 海外出口业务 →</div></a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer"><div class="footer-inner"><span><b>李彤邢</b> · 科大讯飞实习作品集 · 2026</span><span>以产品证据说话 · 用标准驱动迭代</span></div></footer>
+<div id="lightbox"><img src="" alt=""></div>
+<button id="toTop" aria-label="回到顶部">↑</button>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

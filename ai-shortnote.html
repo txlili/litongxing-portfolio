@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>01 · AI速记产品 | 李彤邢作品集</title>
+<meta name="description" content="AI速记产品竞品分析与评测标准：软件、终端、方言多维对标，字准率与错误类型评测体系，模型版本 benchmark。">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">LTX</span><span>李彤邢<small>PRODUCT INTERNSHIP · iFLYTEK</small></span></a>
+    <button class="menu-btn" aria-label="展开菜单"><span></span><span></span><span></span></button>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a href="ai-shortnote.html" class="active">01 AI速记</a>
+      <a href="ai-assistant.html">02 通话助理</a>
+      <a href="prompt.html">03 Prompt</a>
+      <a href="overseas.html">04 海外业务</a>
+      <a href="anti-fraud.html">05 AI反诈</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding-bottom:38px">
+    <div class="wrap hero-inner">
+      <span class="eyebrow">MODULE 01 / AI SHORTNOTE</span>
+      <h1>AI速记产品：<br>用竞品证据与评测标准定位产品</h1>
+      <p class="hero-sub">面向"通话后行动助手"的定位，我把竞品拆解为软件、终端、方言三组可比样本，建立从字准率到错误类型的统一评测口径，并把结论落到模型迭代与 hotwords 优化建议上。</p>
+      <div class="hero-tags">
+        <span class="tag"><i></i>3 组竞品样本</span>
+        <span class="tag purple"><i></i>267 条错误标注</span>
+        <span class="tag green"><i></i>51 通 × 7 模型</span>
+        <span class="tag amber"><i></i>5 类方言</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab-group="note" data-tab="compete">01 竞品分析</button>
+      <button class="tab-btn" data-tab-group="note" data-tab="eval">02 评测标准与报告</button>
+    </div>
+
+    <!-- ============ 竞品分析 ============ -->
+    <div class="tab-panel active" data-tab-group="note" data-tab="compete">
+      <section class="section-tight">
+        <div class="section-head reveal">
+          <span class="eyebrow">01.1 FRAMEWORK</span>
+          <h2>分析框架：分三组对标，避免"拿苹果比橘子"</h2>
+          <p>不同竞品回答的问题不同：软件组看通用转写与纪要能力，终端/同类组看功能完整度，方言组看特定区域市场的能力差异。</p>
+        </div>
+        <div class="grid g3">
+          <div class="card reveal">
+            <span class="badge blue">软件类</span>
+            <h3 class="mt16">通用转写与纪要</h3>
+            <p class="small muted mt8">飞书妙记 · 豆包 · 千问 · 听脑AI · 荣耀录音机</p>
+            <ul class="bullets small">
+              <li>12 通真实对话，5 分制人工打分</li>
+              <li>严格 / 有效字准率双口径</li>
+              <li>摘要与待办单独对比头部产品</li>
+            </ul>
+          </div>
+          <div class="card reveal">
+            <span class="badge purple">同类产品</span>
+            <h3 class="mt16">灵犀新通话速记（九天）</h3>
+            <p class="small muted mt8">功能框架高度重合的直接对手</p>
+            <ul class="bullets small">
+              <li>授权链路、主站布局、详情页结构逐项对照</li>
+              <li>8 类通话场景转写字准率对比</li>
+              <li>关键词 / 待办生成稳定性实测</li>
+            </ul>
+          </div>
+          <div class="card reveal">
+            <span class="badge green">手机终端类</span>
+            <h3 class="mt16">终端录音能力</h3>
+            <p class="small muted mt8">硬件/系统侧的默认替代方案</p>
+            <ul class="bullets small">
+              <li>识别正确率、断句标点、特殊情况</li>
+              <li>关注"用户会不会直接用手机自带录音"</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="section-head reveal">
+          <span class="eyebrow">01.2 BENCHMARK</span>
+          <h2>软件类：AI速记处于上游，但尚未形成压倒性领先</h2>
+          <p>12 通对话平均分 4.21，位列 6 款产品第 3；飞书妙记 4.74、豆包 4.60 构成第一梯队，千问 4.20、听脑AI 4.00 为直接竞争。</p>
+        </div>
+        <div class="grid g-13">
+          <div class="card reveal">
+            <h3>12 通对话平均评分（5 分制）</h3>
+            <div class="chart">
+              <div class="bar-row"><span class="label">飞书妙记</span><div class="bar-track"><div class="bar-fill" style="width:94.8%"></div></div><span class="value">4.74</span></div>
+              <div class="bar-row"><span class="label">豆包</span><div class="bar-track"><div class="bar-fill" style="width:92%"></div></div><span class="value">4.60</span></div>
+              <div class="bar-row"><span class="label">AI速记</span><div class="bar-track"><div class="bar-fill" style="width:84.2%"></div></div><span class="value">4.21</span></div>
+              <div class="bar-row"><span class="label">千问</span><div class="bar-track"><div class="bar-fill" style="width:84%"></div></div><span class="value">4.20</span></div>
+              <div class="bar-row"><span class="label">听脑AI</span><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div><span class="value">4.00</span></div>
+              <div class="bar-row"><span class="label">荣耀录音机</span><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div><span class="value">4.00</span></div>
+            </div>
+            <p class="chart-note">评分维度：识别错误、标点合理、语句增减等基础转写"基本功"。</p>
+          </div>
+          <div class="card reveal">
+            <h3>双口径字准率对比</h3>
+            <div class="table-wrap" style="margin-top:12px">
+              <table style="min-width:440px">
+                <thead><tr><th>产品</th><th>严格字准率</th><th>有效信息字准率</th></tr></thead>
+                <tbody>
+                  <tr><td>飞书妙记</td><td>98.21%</td><td>98.19%</td></tr>
+                  <tr><td>豆包</td><td>97.96%</td><td>97.95%</td></tr>
+                  <tr><td><b>AI速记</b></td><td><b>95.93%</b></td><td><b>96.53%</b></td></tr>
+                  <tr><td>千问</td><td>94.30%</td><td>94.57%</td></tr>
+                  <tr><td>听脑AI</td><td>95.16%</td><td>95.46%</td></tr>
+                  <tr><td>荣耀录音机</td><td>92.50%</td><td>92.55%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout mt16"><b>产品判断：</b>有效信息字准率高于严格字准率，说明主要误差集中在口水词、语气词等"不影响语义"的部分；真正影响可用性的短板是标点与语句增删。</div>
+          </div>
+        </div>
+        <div class="card tint-purple mt16 reveal">
+          <h3>摘要 / 待办：两种产品哲学</h3>
+          <div class="grid g2 mt16">
+            <div>
+              <span class="badge blue">AI速记 = 行动助手</span>
+              <ul class="bullets small">
+                <li>先给结论再给动作："设计先暂停 / 我去对齐品牌法务 / 今晚不硬提审"</li>
+                <li>待办拆成"我的待办 / 对方待办"，责任归属清晰</li>
+                <li>适合"电话打完就要推进事情"的高频协同</li>
+              </ul>
+            </div>
+            <div>
+              <span class="badge purple">飞书妙记 = 完整纪要</span>
+              <ul class="bullets small">
+                <li>信息覆盖更全：关键决策、智能章节、金句时刻、执行步骤</li>
+                <li>同一条主线分散到多个模块，完整但需要回看</li>
+                <li>适合归档、回看、形成正式会议记录</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout purple mt16">飞书妙记会标注不同任务提到的姓名与任务归属，并提示风险；这是 AI速记在"多人协作纪要"上值得吸收的能力。</div>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="section-head reveal">
+          <span class="eyebrow amber">01.3 HEAD-TO-HEAD</span>
+          <h2>灵犀新通话速记（九天）：功能同构，体验与稳定性存在差异</h2>
+          <p>整体功能框架与 AI速记高度重合，但多数功能成熟度不足；8 类场景评测中 AI速记平均严格字准率 86.70%，灵犀 83.33%。</p>
+        </div>
+        <div class="card reveal">
+          <div class="table-wrap" style="margin-top:0">
+            <table>
+              <thead><tr><th>评测场景</th><th>AI速记</th><th>灵犀（九天）</th><th>差值</th><th>结论</th></tr></thead>
+              <tbody>
+                <tr><td>短通话·点外卖（连云港/安庆纯方言）</td><td>53.55%</td><td>38.69%</td><td><b>+14.86 pp</b></td><td>AI速记大幅领先，但双方绝对水平都偏低</td></tr>
+                <tr><td>短通话·酒店入住</td><td>96.57%</td><td>94.29%</td><td>+2.28 pp</td><td>双方均处高准确率区间</td></tr>
+                <tr><td>短通话·产品评审</td><td>89.94%</td><td>87.57%</td><td>+2.37 pp</td><td>小幅领先</td></tr>
+                <tr><td>短通话·就诊问诊</td><td>95.68%</td><td>92.09%</td><td>+3.59 pp</td><td>小幅领先</td></tr>
+                <tr><td>中长通话·租房（纯方言）</td><td>73.57%</td><td>68.47%</td><td>+5.10 pp</td><td>方言词占比下降，双方均提升</td></tr>
+                <tr><td>整体平均</td><td><b>86.70%</b></td><td><b>83.33%</b></td><td><b>+3.37 pp</b></td><td>AI速记整体领先</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="grid g2 mt16">
+          <div class="card reveal">
+            <h3>功能维度对比</h3>
+            <ul class="bullets small">
+              <li><b>授权：</b>AI速记走登录授权路径更短；灵犀多一步短信授权，合规形式更重</li>
+              <li><b>信息架构：</b>灵犀单页聚合多入口、信息密度高；AI速记层级更清晰</li>
+              <li><b>详情页：</b>灵犀无分享/简洁内容/关键词/送达；AI速记结构化程度更高</li>
+              <li><b>情景模式：</b>AI速记模式更丰富；灵犀"指定联系人"未生效</li>
+              <li><b>AI问答：</b>灵犀支持思维导图、PPT、漫画总结等生成，交互更像通用大模型</li>
+            </ul>
+          </div>
+          <div class="card tint-amber reveal">
+            <h3>稳定性实测：对手的"演示稿"问题</h3>
+            <ul class="bullets small">
+              <li>关键词 / 主题句：10 通通话仅 1 通生成</li>
+              <li>待办：10 通仅 2 通生成，且存在滞后</li>
+              <li>个人中心推送设置、闪信开关、跳转入口多为无效展示</li>
+            </ul>
+            <div class="callout amber mt16">竞品分析不能只比功能清单，要把"是否真实可用"作为独立维度，否则会高估对手。</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ 评测标准与报告 ============ -->
+    <div class="tab-panel" data-tab-group="note" data-tab="eval">
+      <section class="section-tight">
+        <div class="section-head reveal">
+          <span class="eyebrow green">02.1 EVALUATION SYSTEM</span>
+          <h2>评测标准：先定义"错在哪里"，再谈"准不准"</h2>
+          <p>在方言专项中建立 3 个主类型、7 个子类型的错误体系；先听录音补全实际转写全文，再由标注员逐字比对，统一分类口径。</p>
+        </div>
+        <div class="grid g-13">
+          <div class="card reveal">
+            <h3>错误类型体系</h3>
+            <div class="table-wrap" style="margin-top:12px">
+              <table style="min-width:460px">
+                <thead><tr><th>主类型</th><th>子类型</th><th>定义</th></tr></thead>
+                <tbody>
+                  <tr><td rowspan="5"><b>错转</b></td><td>方言词汇识别失败</td><td>直接用普通话词替换方言词</td></tr>
+                  <tr><td>近音替换</td><td>声母 / 韵母 / 声调混淆</td></tr>
+                  <tr><td>同音歧义</td><td>按实际发音转写，但放到语境中不对</td></tr>
+                  <tr><td>专有名词转写错误</td><td>人名、行业名词等识别错误</td></tr>
+                  <tr><td>其他</td><td>整句崩溃、模型过度补全等</td></tr>
+                  <tr><td><b>漏转</b></td><td>漏转</td><td>转写过程中丢字</td></tr>
+                  <tr><td><b>多转</b></td><td>多转</td><td>转写过程中多字</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card soft reveal">
+            <h3>两个核心指标</h3>
+            <div class="acc mt16"><summary>严格字准率</summary><div class="acc-body"><p>逐字匹配，衡量模型对原始语音的完整复现能力；口水词、语气词计入总字数。</p></div></div>
+            <div class="acc"><summary>有效字准率</summary><div class="acc-body"><p>在严格字准率基础上剔除语气词、冗余口头语等不影响语义的误差，衡量输出的语义有效性。</p></div></div>
+            <div class="callout mt16">同一批录音、同一原文基准、标点不计入对比——这是六款产品结果可比的前提。</div>
+            <p class="small muted mt16">交付物：内部版《方言评测报告》与客户版《方言测评报告 for 客户》，视角不同但口径一致。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="section-head reveal">
+          <span class="eyebrow purple">02.2 DIALECT EVALUATION</span>
+          <h2>方言专项：双指标全方言第一，但问题归因更要紧</h2>
+          <p>5 类方言、10 通有效样本、6 款产品横向对比；AI速记全方言严格 82.20%、有效 84.32%，较飞书妙记领先 3.00 / 3.38 个百分点。</p>
+        </div>
+        <div class="grid g2">
+          <div class="card reveal">
+            <h3>分方言严格字准率（AI速记 vs 头部竞品）</h3>
+            <div class="chart">
+              <div class="bar-row"><span class="label">四川话</span><div class="bar-track"><div class="bar-fill" style="width:86.5%"></div></div><span class="value">86.49%</span></div>
+              <div class="bar-row alt"><span class="label">四川·飞书</span><div class="bar-track"><div class="bar-fill" style="width:81.7%"></div></div><span class="value">81.67%</span></div>
+              <div class="bar-row"><span class="label">重庆话</span><div class="bar-track"><div class="bar-fill" style="width:88.2%"></div></div><span class="value">88.16%</span></div>
+              <div class="bar-row alt"><span class="label">重庆·飞书</span><div class="bar-track"><div class="bar-fill" style="width:79.8%"></div></div><span class="value">79.81%</span></div>
+              <div class="bar-row"><span class="label">河南话</span><div class="bar-track"><div class="bar-fill" style="width:79.7%"></div></div><span class="value">79.72%</span></div>
+              <div class="bar-row alt"><span class="label">河南·飞书</span><div class="bar-track"><div class="bar-fill" style="width:77.8%"></div></div><span class="value">77.82%</span></div>
+              <div class="bar-row"><span class="label">贵州话</span><div class="bar-track"><div class="bar-fill" style="width:69.4%"></div></div><span class="value">69.41%</span></div>
+            </div>
+            <div class="legend"><span><i class="a"></i>AI速记</span><span><i class="b"></i>头部竞品（飞书妙记）</span></div>
+            <p class="chart-note">重庆话领先最佳竞品 6.64 pp；武汉话有效字准率 90.00% 排名第二。</p>
+          </div>
+          <div class="card reveal">
+            <h3>267 条错误分布：优先解决什么？</h3>
+            <div class="chart mt16">
+              <div class="bar-row"><span class="label">近音替换</span><div class="bar-track"><div class="bar-fill" style="width:43.45%"></div></div><span class="value">43.45%</span></div>
+              <div class="bar-row"><span class="label">方言词汇失败</span><div class="bar-track"><div class="bar-fill" style="width:17.98%"></div></div><span class="value">17.98%</span></div>
+              <div class="bar-row"><span class="label">其他</span><div class="bar-track"><div class="bar-fill" style="width:15.36%"></div></div><span class="value">15.36%</span></div>
+              <div class="bar-row"><span class="label">漏转</span><div class="bar-track"><div class="bar-fill" style="width:11.99%"></div></div><span class="value">11.99%</span></div>
+              <div class="bar-row"><span class="label">专有名词错误</span><div class="bar-track"><div class="bar-fill" style="width:7.87%"></div></div><span class="value">7.87%</span></div>
+            </div>
+            <div class="callout green mt16"><b>三条优化建议：</b>① 扩充各方言声学训练语料，主攻近音替换；② 构建方言高频热词表；③ 部署行业热词表并引入同一通电话内的专有名词一致性校验。</div>
+          </div>
+        </div>
+        <div class="card tint-amber mt16 reveal">
+          <h3>被数字掩盖的关键问题：专有名词一致性</h3>
+          <p class="small" style="margin-top:8px">同一通电话中，"王远洋"被写成"王远洋 / 王艳阳 / 王亚阳"；"大音"被写成"大英 / 打印 / 大型 / 巴音"。原因是每次解码独立进行，模型缺乏上下文记忆与热词支撑。这类错误对工作场景通话的伤害远大于普通语句误差——它直接破坏后续行动的可执行性。</p>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="section-head reveal">
+          <span class="eyebrow amber">02.3 MODEL BENCHMARK</span>
+          <h2>模型评测：把"感觉更好"拆成可打分的权重</h2>
+          <p>51 条真实通话 × 7 个模型版本，对智能纪要、待办、简洁内容、导航关键词分别设定维度权重，并对非常见错误单独扣分。</p>
+        </div>
+        <div class="card reveal">
+          <div class="table-wrap" style="margin-top:0">
+            <table>
+              <thead><tr><th>评测项</th><th>维度与权重</th><th>典型扣分</th></tr></thead>
+              <tbody>
+                <tr><td><b>智能纪要</b></td><td>信息完整度 10% · 小标题正确性 10% · 列点非重复率 20% · 信息正确性 30% · 内容简洁 20% · 流畅度 10%</td><td rowspan="4" style="vertical-align:top">事件主体混淆 −0.5/处<br>用词错乱 −0.2/处<br>虚假待办 −0.5/处<br>待办重复性 −0.3/处<br>识别 / 表述问题 −0.1/处</td></tr>
+                <tr><td><b>待办</b></td><td>信息正确性 50% · 信息完整度 30% · 流畅度 20%</td></tr>
+                <tr><td><b>简洁内容</b></td><td>信息正确性 40% · 简洁度 40% · 书面化 10% · 语序 10%</td></tr>
+                <tr><td><b>导航关键词</b></td><td>准确性 30% · 完整性 30% · 简洁性 40%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="grid g2 mt16">
+          <div class="card reveal">
+            <h3>智能摘要总分（满分 5）</h3>
+            <div class="chart">
+              <div class="bar-row"><span class="label">研究院现网版</span><div class="bar-track"><div class="bar-fill" style="width:98.2%"></div></div><span class="value">4.91</span></div>
+              <div class="bar-row"><span class="label">平台部最终版</span><div class="bar-track"><div class="bar-fill" style="width:97.6%"></div></div><span class="value">4.88</span></div>
+              <div class="bar-row"><span class="label">平台部实验版</span><div class="bar-track"><div class="bar-fill" style="width:96.6%"></div></div><span class="value">4.83</span></div>
+              <div class="bar-row"><span class="label">研究院模型</span><div class="bar-track"><div class="bar-fill" style="width:94.6%"></div></div><span class="value">4.73</span></div>
+              <div class="bar-row"><span class="label">平台部 V2</span><div class="bar-track"><div class="bar-fill" style="width:93.2%"></div></div><span class="value">4.66</span></div>
+              <div class="bar-row"><span class="label">平台部 V1</span><div class="bar-track"><div class="bar-fill" style="width:87.4%"></div></div><span class="value">4.37</span></div>
+            </div>
+            <p class="chart-note">平台部最终版在信息正确性（5.0）与小标题概括（4.96）上最优。</p>
+          </div>
+          <div class="card reveal">
+            <h3>浙江私有化交付：A/B 对比</h3>
+            <div class="table-wrap" style="margin-top:12px">
+              <table style="min-width:400px">
+                <thead><tr><th>项目</th><th>私有化版</th><th>现网版</th></tr></thead>
+                <tbody>
+                  <tr><td>智能纪要</td><td><b>4.72</b></td><td>4.70</td></tr>
+                  <tr><td>待办</td><td><b>4.68</b></td><td>4.64</td></tr>
+                  <tr><td>简洁内容</td><td><b>4.87</b></td><td>4.61</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="bullets small mt16">
+              <li>私有化版信息完整度 5.0 领先，但纪要偏长、列点重复、小标题口语化</li>
+              <li>现网版简洁度 4.36 落后，存在"过简丢信息"与"短句反而扩写"的两极问题</li>
+              <li>结论落到具体样本编号与改进方向，而非只给一个总分</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="card soft reveal">
+          <h3>本模块交付物</h3>
+          <div class="deliverables">
+            <span>AI速记 VS 灵犀新通话速记（九天）</span>
+            <span>AI速记VS手机终端VS同类产品对比分析</span>
+            <span>竞品分析（方言逐字标注）</span>
+            <span>方言评测报告（内部版）</span>
+            <span>方言测评报告 for 客户</span>
+            <span>AI速记测试结果（大模型平台部）</span>
+            <span>模型评测得分</span>
+            <span>浙江速记模型效果对比</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="page-nav">
+      <a href="index.html"><div><span> PREV</span>← 返回首页</div></a>
+      <a class="next" href="ai-assistant.html"><div><span> NEXT MODULE</span>02 · AI通话助理 →</div></a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer"><div class="footer-inner"><span><b>李彤邢</b> · 科大讯飞实习作品集 · 2026</span><span>以产品证据说话 · 用标准驱动迭代</span></div></footer>
+<div id="lightbox"><img src="" alt=""></div>
+<button id="toTop" aria-label="回到顶部">↑</button>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
